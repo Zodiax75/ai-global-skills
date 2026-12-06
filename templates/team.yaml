@@ -1,0 +1,75 @@
+# team.yaml – per-project team configuration
+# Copy to the project root and adjust. Comments in Czech are for the user.
+
+project:
+  name: MyProject
+  description: "Krátký popis projektu"
+
+user_language: cs          # jazyk komunikace orchestrátora se mnou
+mentor_mode: true          # orchestrátor po každé fázi vysvětlí co/proč/výstup a čeká
+
+# Stack overlays – soubory ze stacks/ se přidají k rolím
+stacks:
+  - dotnet-maui            # dotnet-maui | react | python-fastapi
+  - databases/sqlite       # databases/postgresql | databases/sqlite
+
+stack_options:
+  react:
+    mode: spa              # spa (Vite + React Router) | nextjs
+  python:
+    type_checker: mypy     # mypy | ty
+    celery_broker: redis   # redis | rabbitmq
+
+# Gates – kde orchestrátor čeká na moje schválení
+gates:
+  G1_requirements: true
+  G2_ux_architecture: true
+  G3_release: true
+
+limits:
+  max_fix_rounds: 3
+  max_parallel_agents: 3
+
+# Runtimes – jak se spouští agent v panelu Herdru.
+# {bootstrap} nahradí orchestrátor bootstrap promptem (viz protocols/herdr.md).
+runtimes:
+  claude:
+    launch: 'claude "{bootstrap}"'
+  pi-local:
+    # Lokální model přes Pi. Adresu serveru a klíč drží Pi v ~/.pi/agent/models.json
+    # (provider "mac-llama" → http://ZodiaxMac.local:8080), ne tento soubor.
+    launch: 'pi --model mac-llama/inkling "{bootstrap}"'
+    context_window: 32768    # malé okno → jen malé, přesně zadané úkoly
+    max_output_tokens: 4096
+  pi-local-readonly:
+    # Pro reviewery na lokálním modelu: technicky jen čtení.
+    # Agent nemůže zapsat ani výsledek → vypíše report do panelu
+    # a orchestrátor ho uloží (protocols/handoff.md, "Read-only runtimes").
+    readonly: true
+    launch: 'pi --model mac-llama/inkling --tools read,grep,find,ls "{bootstrap}"'
+    context_window: 32768
+    max_output_tokens: 4096
+
+# Roles – která role je aktivní, kde běží a jaký model používá
+roles:
+  orchestrator:          { runtime: claude }
+  requirements-analyst:  { runtime: claude }
+  requirements-reviewer: { runtime: claude }
+  ux-designer:           { runtime: claude, enabled: true }
+  architect:             { runtime: claude }
+  developer:             { runtime: claude }      # nebo pi-local pro jednodušší úkoly
+  tester:                { runtime: pi-local }
+  code-reviewer:         { runtime: claude }
+  security-reviewer:     { runtime: claude }
+  deployer:              { runtime: claude }
+  db-engineer:           { runtime: claude, enabled: false }
+
+# Externí skilly, které mají role k dispozici (instalace jednou na stroj)
+external_skills:
+  - name: herdr
+    install: "npx skills add ogulcancelik/herdr --skill herdr -g"
+    roles: [orchestrator]
+  # Odkomentuj u projektů se stackem python-fastapi:
+  # - name: building-pydantic-ai-agents
+  #   install: "npx skills add pydantic/skills --skill building-pydantic-ai-agents"
+  #   roles: [developer, tester]
