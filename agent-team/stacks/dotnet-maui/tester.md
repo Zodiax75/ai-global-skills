@@ -33,7 +33,7 @@ Aim for many unit tests, some device tests, few UI tests (critical flows only).
 - Requires Node.js and Appium 2+ with drivers: **UIAutomator2** (Android – macOS or
   Windows) and **XCUITest** (iOS – **macOS only**). Windows app tests use the
   Windows driver.
-- Mark iOS UI test tasks `requires macOS` – they run in the Herdr session on the Mac.
+- Mark iOS UI test tasks `requires macOS` – they run on the Mac (Herdr there, or `hc run --on <mac>`).
 - Template: `dotnet new maui-uitest-xunit` (or `-nunit`).
 - Give every element under test a stable `AutomationId`.
 

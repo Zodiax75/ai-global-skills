@@ -18,14 +18,24 @@ Current setup (values without secrets):
 
 Never commit `models.json` or its `apiKey` to git.
 
-## 2. Launch commands (from `team.yaml`)
+## 2. Commands (from `team.yaml → runtimes`)
 
-| Runtime | Command | Use for |
+| Runtime | `command` | Use for |
 |---|---|---|
-| `pi-local` | `pi --model mac-llama/inkling "{bootstrap}"` | small dev/test/docs tasks |
-| `pi-local-readonly` | `pi --model mac-llama/inkling --tools read,grep,find,ls "{bootstrap}"` | narrow reviews; prints report to pane (see `protocols/handoff.md`) |
+| `pi-local` | `pi --model mac-llama/inkling` | small dev/test/docs tasks |
+| `pi-local-readonly` | `pi --model mac-llama/inkling --tools read,grep,find,ls` | narrow reviews; prints report to its terminal (see `protocols/handoff.md`) |
 
-Always use the full `provider/id` form so the model is unambiguous.
+The orchestrator launches it as an hc child, with the task in the same command:
+```
+hc run --bg --name reviewer-T-002 --cwd <project> pi --model mac-llama/inkling --tools read,grep,find,ls "<bootstrap>"
+```
+Always interactive – never `pi -p` (one-shot print mode is not watchable or
+steerable). Always the full `provider/id` model form.
+
+Read-only note: `--tools read,grep,find,ls` leaves Pi without a shell tool, so it
+**cannot run `hc send`** to report. The orchestrator therefore waits for it with
+`hc wait <t>` (it stops working) instead of waiting for a report, then reads the
+markers with `hc read`.
 
 ## 3. Rules for the orchestrator when using this runtime
 - **Small context (32k):** keep task files short; list only strictly necessary

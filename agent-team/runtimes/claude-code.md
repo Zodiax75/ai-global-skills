@@ -4,7 +4,8 @@ How team roles run on Claude Code. Primary runtime for the orchestrator,
 designers, architects and reviewers.
 
 ## 1. Orchestrator
-Runs as the **main interactive session** in a Herdr pane, in the project root:
+Runs as the **main interactive session** in a Herdr terminal (herdr-core, so
+`HC_TERMINAL_ID` is set), in the project root:
 
 ```
 cd <project>
@@ -15,28 +16,30 @@ claude
 Fallback if the skill is not picked up:
 `> You are the orchestrator. Read $AI_TEAM_LIB/SKILL.md and follow it.`
 
-## 2. Workers in Herdr panes (default)
-Each worker is a **separate Claude Code process** in its own Herdr pane, started by
-the orchestrator with the launch command from `team.yaml`:
+## 2. Workers as hc child terminals (default)
+Each worker is a **separate interactive Claude Code process** in its own `hc`
+terminal, started by the orchestrator (see `protocols/herdr.md`):
 
 ```
-claude "{bootstrap}"
+hc run --bg --name dev-T-007 --cwd <project> claude "<bootstrap>"
 ```
 
 Why separate processes and not built-in subagents: every worker gets its own full
-context window, the user can watch and interrupt each pane, and the same flow works
-for Pi/local models.
+context window, the user can watch and take over each terminal (`hc attach`), and
+the same flow works for Pi/local models.
 
 Permission handling:
-- Default: the worker asks for permission on edits/commands; Herdr shows the pane as
-  *blocked*; the orchestrator decides or asks the user (see `protocols/herdr.md`).
+- Default: the worker asks for permission on edits/commands; hc shows it as
+  *blocked*; the orchestrator reads the screen and decides or asks the user.
 - For trusted, well-scoped dev tasks you may add an auto-accept-edits permission
-  mode to the launch command in `team.yaml` (check `claude --help` for the current
-  flag name). Never use a mode that bypasses all permissions.
+  mode to `team.yaml → runtimes.claude.command` (check `claude --help` for the
+  current flag name). Never use a mode that bypasses all permissions.
+- First start in a new folder may show a trust dialog – the orchestrator checks
+  `first_message.sent` and resolves it (see `protocols/herdr.md`).
 
 ## 3. Optional: roles as Claude Code subagents
 For small projects or quick reviews the orchestrator may use built-in subagents
-instead of panes. Subagents are Markdown files with YAML front matter;
+instead of hc terminals. Subagents are Markdown files with YAML front matter;
 project-level files in `.claude/agents/` override user-level `~/.claude/agents/`.
 
 To expose a role as a subagent, create `.claude/agents/<role>.md` with:
@@ -50,7 +53,7 @@ Keep the library as the single source of truth – the subagent file only points
 
 ## 4. Skills
 `~/.claude/skills` points to the shared `ai-global-skills` repo, so skills placed
-there (`agent-team`, `herdr`, ...) are available on every machine after `git pull`.
+there (`agent-team`, `herdr-core`, ...) are available on every machine after `git pull`.
 External skills from `team.yaml → external_skills` that are installed per machine
 (e.g. with `npx skills add ... -g`) may land in `~/.agents/skills` – check that
 Claude Code actually sees them.

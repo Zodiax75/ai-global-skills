@@ -1,3 +1,10 @@
+---
+name: herdr-core
+description: Use herdr-core (CLI hc) to run programs and coding agents in persistent terminals - start helper agents with a task, send them messages, wait for them and read their results. Use when HC_TERMINAL_ID is set or the user mentions Herdr, herdr-core or hc. Not the older herdr CLI.
+---
+
+<!-- Generated from: hc --skill  (regenerate after updating Herdr; save as UTF-8) -->
+
 # hc manual (herdr-core)
 
 The current manual for herdr-core's CLI, `hc`. It is not `herdr`, the older
@@ -143,7 +150,7 @@ error, exited); inspect its screen.
 
 API clients that already know a terminal's pane size can pass `size: {cols, rows}`
 to `terminal.run` (both positive). It applies before the program starts. Omit it
-for the unchanged configured headless size (default 200×120); later viewers
+for the unchanged configured headless size (default 200├Ś120); later viewers
 still resize the terminal normally. `display: {fg, bg, cursor, cell}` (as in
 `terminal.attach`) likewise answers the program's color and cell-size queries
 from its start, before any viewer attaches.

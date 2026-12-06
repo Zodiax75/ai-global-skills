@@ -27,4 +27,4 @@
 ## Output
 - Files: <expected files or folders>
 - Result: `.team/results/T-xxx.md`
-- Final line in the pane: `TEAM-RESULT T-xxx <done|blocked|failed>`
+- Report: `hc send <ORCH> "T-xxx <done|blocked|failed> - .team/results/T-xxx.md"`

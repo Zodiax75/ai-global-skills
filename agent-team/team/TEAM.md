@@ -13,7 +13,7 @@ If a role file contradicts this charter, this charter wins.
   everything it produces goes into its result file. The orchestrator moves
   information between workers.
 - Shared state lives **in files** (`.team/` in the project), never only in a prompt
-  or in a pane's scrollback.
+  or in a terminal's scrollback.
 
 ## 2. Roles
 

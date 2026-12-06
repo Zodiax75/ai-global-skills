@@ -15,7 +15,7 @@ a přes soubory v projektu (`.team/`).
 | `team/` | Pravidla týmu (`TEAM.md`) a průběh práce (`workflow.md`) | všechny projekty |
 | `SKILL.md` | Vstupní bod skillu – co má orchestrátor načíst a jak začít | orchestrátor |
 | `roles/` | Společné role: orchestrátor, analytik a reviewer požadavků, základy code review, security a UX | všechny projekty |
-| `protocols/` | Jak se pracuje s Herdrem (`herdr.md`) a jak se předává práce (`handoff.md`) | všechny projekty |
+| `protocols/` | Jak se spouští agenti přes herdr-core `hc` (`herdr.md`) a jak se předává práce (`handoff.md`) | všechny projekty |
 | `templates/` | Šablony: `team.yaml`, zadání úkolu, výsledek, user story | kopíruje se do projektu |
 | `stacks/` | Role podle technologie (architekt, vývojář, tester, nasazení, checklisty) | podle `team.yaml` projektu |
 | `runtimes/` | Jak role spouštět v Claude Code a v Pi (lokální llama.cpp) | podle `team.yaml` projektu |
@@ -38,12 +38,13 @@ a přes soubory v projektu (`.team/`).
 1. Proměnná prostředí `AI_TEAM_LIB` = cesta k této složce:
    - Windows: `setx AI_TEAM_LIB "%USERPROFILE%\.claude\skills\agent-team"`
    - Mac (`~/.zshrc`): `export AI_TEAM_LIB="$HOME/.claude/skills/agent-team"`
-   - Pak restartuj Herdr, aby proměnnou převzaly nové panely.
-2. Herdr skill ulož vedle (do `ai-global-skills/herdr/`, sdílí se přes git):
-   `herdr --skill > <ai-global-skills>/herdr/SKILL.md` – zopakuj po aktualizaci Herdru.
+   - Pak restartuj Herdr, aby proměnnou převzaly nové terminály.
+2. Skill `herdr-core` (manuál k `hc`) leží vedle v `ai-global-skills/herdr-core/` a sdílí
+   se přes git. Po aktualizaci Herdru ho nech přegenerovat (výstup `hc --skill`,
+   uložený v **UTF-8** a s hlavičkou `name`/`description`).
 
 ### V projektu
-3. Spusť `herdr`, otevři panel v kořeni projektu a v něm `claude`.
+3. V aplikaci Herdr otevři terminál v kořeni projektu a v něm spusť `claude`.
 4. Napiš: *„Spusť tým agentů.“* – načte se skill `agent-team` a Claude se stane orchestrátorem.
 5. Když v projektu chybí `team.yaml`, orchestrátor ho zkopíruje ze `templates/`
    a provede tě vyplněním. Pak založí `.team/` a začne fází požadavků.
@@ -56,5 +57,5 @@ a přes soubory v projektu (`.team/`).
 ## Zdroje best practice
 
 Každý soubor role má na konci sekci `Sources`, odkud pravidla pochází
-(Anthropic – orchestrator-workers, Herdr docs, ISO/IEC/IEEE 29148, INVEST,
+(Anthropic – orchestrator-workers, herdr-core `hc --skill`, ISO/IEC/IEEE 29148, INVEST,
 Google eng-practices, OWASP ASVS/MASVS/LLM Top 10 a dokumentace jednotlivých technologií).

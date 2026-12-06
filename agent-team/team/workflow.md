@@ -49,7 +49,7 @@ flowchart TD
 ## Parallelism
 
 - Independent tasks (e.g. two features with no shared files) may run in parallel
-  panes. Tasks that touch the same files must run one after another.
+  worker terminals. Tasks that touch the same files must run one after another.
 - Reviews of the same diff (code + security) may run in parallel.
 - At most `limits.max_parallel_agents` (default **3**) workers at once.
 

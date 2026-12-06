@@ -30,23 +30,24 @@ limits:
   max_fix_rounds: 3
   max_parallel_agents: 3
 
-# Runtimes – jak se spouští agent v panelu Herdru.
-# {bootstrap} nahradí orchestrátor bootstrap promptem (viz protocols/herdr.md).
+# Runtimes – jakým příkazem se spouští agent.
+# Orchestrátor z toho složí (viz protocols/herdr.md):
+#   hc run --bg --name <role>-T-xxx --cwd <projekt> <command> "<bootstrap>"
 runtimes:
   claude:
-    launch: 'claude "{bootstrap}"'
+    command: 'claude'
   pi-local:
     # Lokální model přes Pi. Adresu serveru a klíč drží Pi v ~/.pi/agent/models.json
     # (provider "mac-llama" → http://ZodiaxMac.local:8080), ne tento soubor.
-    launch: 'pi --model mac-llama/inkling "{bootstrap}"'
+    command: 'pi --model mac-llama/inkling'
     context_window: 32768    # malé okno → jen malé, přesně zadané úkoly
     max_output_tokens: 4096
   pi-local-readonly:
     # Pro reviewery na lokálním modelu: technicky jen čtení.
-    # Agent nemůže zapsat ani výsledek → vypíše report do panelu
+    # Agent nemůže zapsat ani výsledek → vypíše report do terminálu
     # a orchestrátor ho uloží (protocols/handoff.md, "Read-only runtimes").
     readonly: true
-    launch: 'pi --model mac-llama/inkling --tools read,grep,find,ls "{bootstrap}"'
+    command: 'pi --model mac-llama/inkling --tools read,grep,find,ls'
     context_window: 32768
     max_output_tokens: 4096
 
@@ -64,10 +65,10 @@ roles:
   deployer:              { runtime: claude }
   db-engineer:           { runtime: claude, enabled: false }
 
-# Externí skilly, které mají role k dispozici (instalace jednou na stroj)
+# Externí skilly, které mají role k dispozici
 external_skills:
-  - name: herdr
-    install: "herdr --skill > <ai-global-skills>/herdr/SKILL.md   # sdíleno přes git"
+  - name: herdr-core
+    install: "ai-global-skills/herdr-core/SKILL.md – sdíleno přes git (manuál z hc --skill)"
     roles: [orchestrator]
   # Odkomentuj u projektů se stackem python-fastapi:
   # - name: building-pydantic-ai-agents

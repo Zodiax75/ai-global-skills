@@ -55,7 +55,8 @@ Then: summary, acceptance-criteria checklist, files changed, how it was verified
 
 If the worker runs on a runtime with `readonly: true` in `team.yaml` (no write tool),
 it cannot create its result file. Instead it prints the complete result file
-content to the pane between two marker lines, then the usual final line:
+content to its terminal between two marker lines and stops. It has no shell, so it
+cannot report with `hc send` either:
 
 ```
 TEAM-REPORT-BEGIN T-xxx
@@ -63,13 +64,24 @@ TEAM-REPORT-BEGIN T-xxx
 task: T-xxx
 ...
 TEAM-REPORT-END T-xxx
-TEAM-RESULT T-xxx done
 ```
 
-The orchestrator reads the pane (`herdr pane read <pane> --source recent-unwrapped`
-with enough `--lines`), copies the text between the markers verbatim into
+The orchestrator waits with `hc wait <t>` until the worker stops, then reads the terminal
+(`hc read --lines 400 <t>`), copies the text between the markers verbatim into
 `.team/results/T-xxx.md`, and notes in `state.md` that it was saved on the
 worker's behalf.
+
+## Reporting back
+
+Every worker ends its task by reporting to the orchestrator's terminal ID given in
+its bootstrap prompt:
+
+```
+hc send <ORCH> "T-xxx <done|blocked|failed> - .team/results/T-xxx.md"
+```
+
+Keep the message short – details belong in the result file. Report also when
+**stuck** (`blocked`), not only when finished.
 
 ## Local-model limits
 
