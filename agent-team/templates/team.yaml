@@ -67,7 +67,7 @@ roles:
 # Externí skilly, které mají role k dispozici (instalace jednou na stroj)
 external_skills:
   - name: herdr
-    install: "npx skills add ogulcancelik/herdr --skill herdr -g"
+    install: "herdr --skill > <ai-global-skills>/herdr/SKILL.md   # sdíleno přes git"
     roles: [orchestrator]
   # Odkomentuj u projektů se stackem python-fastapi:
   # - name: building-pydantic-ai-agents

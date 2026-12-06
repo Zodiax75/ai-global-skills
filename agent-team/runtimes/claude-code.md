@@ -9,8 +9,11 @@ Runs as the **main interactive session** in a Herdr pane, in the project root:
 ```
 cd <project>
 claude
-> You are the orchestrator. Read $AI_TEAM_LIB/roles/orchestrator.md and team.yaml.
+> Spusť tým agentů.        # loads the agent-team skill (SKILL.md in AI_TEAM_LIB)
 ```
+
+Fallback if the skill is not picked up:
+`> You are the orchestrator. Read $AI_TEAM_LIB/SKILL.md and follow it.`
 
 ## 2. Workers in Herdr panes (default)
 Each worker is a **separate Claude Code process** in its own Herdr pane, started by
@@ -46,8 +49,11 @@ To expose a role as a subagent, create `.claude/agents/<role>.md` with:
 Keep the library as the single source of truth – the subagent file only points to it.
 
 ## 4. Skills
-Install external skills from `team.yaml → external_skills` once per machine
-(e.g. the Herdr skill globally with `-g`).
+`~/.claude/skills` points to the shared `ai-global-skills` repo, so skills placed
+there (`agent-team`, `herdr`, ...) are available on every machine after `git pull`.
+External skills from `team.yaml → external_skills` that are installed per machine
+(e.g. with `npx skills add ... -g`) may land in `~/.agents/skills` – check that
+Claude Code actually sees them.
 
 ## Sources
 - Claude Code docs: *Create custom subagents* (file format, locations, priority,

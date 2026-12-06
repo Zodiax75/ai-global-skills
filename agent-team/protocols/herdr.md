@@ -9,8 +9,9 @@ terminal. Agents inside Herdr can control it through the `herdr` CLI.
 - Herdr is installed on the machine and the orchestrator runs **inside a Herdr pane**.
   Check: environment variable `HERDR_ENV=1`. If it is not `1`, tell the user you are
   not running inside Herdr and stop – do not try to control Herdr from outside.
-- The official Herdr agent skill is installed (once per machine):
-  `npx skills add ogulcancelik/herdr --skill herdr -g`
+- The official Herdr agent skill is available to the orchestrator. In this setup it
+  lives in the shared skills folder (`ai-global-skills/herdr/SKILL.md`), generated with
+  `herdr --skill > .../herdr/SKILL.md` so it matches the installed Herdr version.
   It is the source of truth for exact CLI syntax. If a command below fails, run
   `herdr --skill` or `herdr <command> --help` and follow the installed version.
 - Herdr injects into every pane: `HERDR_SOCKET_PATH`, `HERDR_ENV=1`,

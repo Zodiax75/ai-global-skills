@@ -1,4 +1,7 @@
-# ai-global-skills – tým AI agentů
+# agent-team – tým AI agentů
+
+Umístění: `ai-global-skills/agent-team/` (= `~/.claude/skills/agent-team`).
+Složka je zároveň **Claude Code skill** (`SKILL.md`) – vstupní bod pro orchestrátora.
 
 Společná knihovna definic „týmu agentů“, kterou používám ve všech projektech.
 Jeden **orchestrátor** řídí v **Herdru** specializované agenty, zadává jim práci
@@ -10,7 +13,8 @@ a přes soubory v projektu (`.team/`).
 | Složka | Obsah | Platí pro |
 |---|---|---|
 | `team/` | Pravidla týmu (`TEAM.md`) a průběh práce (`workflow.md`) | všechny projekty |
-| `roles/` | Společné role: orchestrátor, analytik požadavků, reviewer požadavků (+ později základ code review, security, UX) | všechny projekty |
+| `SKILL.md` | Vstupní bod skillu – co má orchestrátor načíst a jak začít | orchestrátor |
+| `roles/` | Společné role: orchestrátor, analytik a reviewer požadavků, základy code review, security a UX | všechny projekty |
 | `protocols/` | Jak se pracuje s Herdrem (`herdr.md`) a jak se předává práce (`handoff.md`) | všechny projekty |
 | `templates/` | Šablony: `team.yaml`, zadání úkolu, výsledek, user story | kopíruje se do projektu |
 | `stacks/` | Role podle technologie (architekt, vývojář, tester, nasazení, checklisty) | podle `team.yaml` projektu |
@@ -30,15 +34,19 @@ a přes soubory v projektu (`.team/`).
 
 ## Jak to použít v novém projektu
 
-1. Nastav proměnnou prostředí `AI_TEAM_LIB` na cestu ke knihovně
-   (Windows: `C:\Projects\ai-global-skills`, Mac: cesta ke klonu repa).
-2. Zkopíruj `templates/team.yaml` do kořene projektu a vyplň ho
-   (stacky, modely pro role, schvalovací brány, mentor režim).
-3. Nainstaluj oficiální Herdr skill (jednou na každém stroji):
-   `npx skills add ogulcancelik/herdr --skill herdr -g`
-4. Spusť `herdr`, v projektu otevři panel a v něm Claude Code.
-   Napiš: *„Jsi orchestrátor. Načti `$AI_TEAM_LIB/roles/orchestrator.md` a `team.yaml`.“*
-5. Orchestrátor si založí složku `.team/` a začne fází požadavků.
+### Jednorázově na každém stroji
+1. Proměnná prostředí `AI_TEAM_LIB` = cesta k této složce:
+   - Windows: `setx AI_TEAM_LIB "%USERPROFILE%\.claude\skills\agent-team"`
+   - Mac (`~/.zshrc`): `export AI_TEAM_LIB="$HOME/.claude/skills/agent-team"`
+   - Pak restartuj Herdr, aby proměnnou převzaly nové panely.
+2. Herdr skill ulož vedle (do `ai-global-skills/herdr/`, sdílí se přes git):
+   `herdr --skill > <ai-global-skills>/herdr/SKILL.md` – zopakuj po aktualizaci Herdru.
+
+### V projektu
+3. Spusť `herdr`, otevři panel v kořeni projektu a v něm `claude`.
+4. Napiš: *„Spusť tým agentů.“* – načte se skill `agent-team` a Claude se stane orchestrátorem.
+5. Když v projektu chybí `team.yaml`, orchestrátor ho zkopíruje ze `templates/`
+   a provede tě vyplněním. Pak založí `.team/` a začne fází požadavků.
 
 ## Jazyk
 
