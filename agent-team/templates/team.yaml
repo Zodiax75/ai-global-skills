@@ -30,7 +30,7 @@ limits:
   max_fix_rounds: 3
   max_parallel_agents: 3
 
-# Runtimes – jakým příkazem se spouští agent.
+# Runtimes – jakým příkazem se spouští agent (volba runtime viz runtime_choice níže).
 # Orchestrátor z toho složí (viz protocols/herdr.md):
 #   hc run --bg --name <role>-T-xxx --cwd <projekt> <command> "<bootstrap>"
 runtimes:
@@ -42,28 +42,29 @@ runtimes:
     command: 'pi --model mac-llama/inkling'
     context_window: 32768    # malé okno → jen malé, přesně zadané úkoly
     max_output_tokens: 4096
-  pi-local-readonly:
-    # Pro reviewery na lokálním modelu: technicky jen čtení.
-    # Agent nemůže zapsat ani výsledek → vypíše report do terminálu
-    # a orchestrátor ho uloží (protocols/handoff.md, "Read-only runtimes").
-    readonly: true
-    command: 'pi --model mac-llama/inkling --tools read,grep,find,ls'
-    context_window: 32768
-    max_output_tokens: 4096
 
-# Roles – která role je aktivní, kde běží a jaký model používá
+# Volba modelu – NEnastavuje se tady předem.
+# VŽDY Claude (bez ptaní): všechny reviewery a bezpečnostní úkoly
+#   (přihlášení/oprávnění, kryptografie, tajné údaje, bezpečnostní opravy, migrace dat).
+# U ostatních se orchestrátor před spuštěním agenta zeptá: Claude, nebo lokálně (Pi + Inkling)?
+# Když lokální výsledek neprojde kontrolou: 1 opravný pokus na stejném modelu,
+# při druhém neúspěchu se zeptá na přepnutí na Claude.
+# Volba se zapíše do .team/state.md (sloupec Runtime).
+runtime_choice: ask        # ask = ptát se pokaždé
+
+# Roles – které role jsou v projektu aktivní
 roles:
-  orchestrator:          { runtime: claude }
-  requirements-analyst:  { runtime: claude }
-  requirements-reviewer: { runtime: claude }
-  ux-designer:           { runtime: claude, enabled: true }
-  architect:             { runtime: claude }
-  developer:             { runtime: claude }      # nebo pi-local pro jednodušší úkoly
-  tester:                { runtime: pi-local }
-  code-reviewer:         { runtime: claude }
-  security-reviewer:     { runtime: claude }
-  deployer:              { runtime: claude }
-  db-engineer:           { runtime: claude, enabled: false }
+  requirements-analyst:  { enabled: true }
+  requirements-reviewer: { enabled: true }
+  ux-designer:           { enabled: true }
+  architect:             { enabled: true }
+  developer:             { enabled: true }
+  tester:                { enabled: true }
+  code-reviewer:         { enabled: true }
+  security-reviewer:     { enabled: true }
+  deployer:              { enabled: true }
+  db-engineer:           { enabled: false }
+# Orchestrátor běží vždy jako hlavní relace Claude Code.
 
 # Externí skilly, které mají role k dispozici
 external_skills:

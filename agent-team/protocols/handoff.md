@@ -51,26 +51,6 @@ status: done        # done | blocked | failed
 Then: summary, acceptance-criteria checklist, files changed, how it was verified
 (commands run and their outcome), follow-ups, questions.
 
-## Read-only runtimes
-
-If the worker runs on a runtime with `readonly: true` in `team.yaml` (no write tool),
-it cannot create its result file. Instead it prints the complete result file
-content to its terminal between two marker lines and stops. It has no shell, so it
-cannot report with `hc send` either:
-
-```
-TEAM-REPORT-BEGIN T-xxx
----
-task: T-xxx
-...
-TEAM-REPORT-END T-xxx
-```
-
-The orchestrator waits with `hc wait <t>` until the worker stops, then reads the terminal
-(`hc read --lines 400 <t>`), copies the text between the markers verbatim into
-`.team/results/T-xxx.md`, and notes in `state.md` that it was saved on the
-worker's behalf.
-
 ## Reporting back
 
 Every worker ends its task by reporting to the orchestrator's terminal ID given in

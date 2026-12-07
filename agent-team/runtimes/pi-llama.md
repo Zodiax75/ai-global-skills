@@ -22,30 +22,25 @@ Never commit `models.json` or its `apiKey` to git.
 
 | Runtime | `command` | Use for |
 |---|---|---|
-| `pi-local` | `pi --model mac-llama/inkling` | small dev/test/docs tasks |
-| `pi-local-readonly` | `pi --model mac-llama/inkling --tools read,grep,find,ls` | narrow reviews; prints report to its terminal (see `protocols/handoff.md`) |
+| `pi-local` | `pi --model mac-llama/inkling` | small dev/test/docs/diagram tasks |
 
 The orchestrator launches it as an hc child, with the task in the same command:
 ```
-hc run --bg --name reviewer-T-002 --cwd <project> pi --model mac-llama/inkling --tools read,grep,find,ls "<bootstrap>"
+hc run --bg --name analyst-T-003 --cwd <project> pi --model mac-llama/inkling "<bootstrap>"
 ```
 Always interactive – never `pi -p` (one-shot print mode is not watchable or
 steerable). Always the full `provider/id` model form.
-
-Read-only note: `--tools read,grep,find,ls` leaves Pi without a shell tool, so it
-**cannot run `hc send`** to report. The orchestrator therefore waits for it with
-`hc wait <t>` (it stops working) instead of waiting for a report, then reads the
-markers with `hc read`.
 
 ## 3. Rules for the orchestrator when using this runtime
 - **Small context (32k):** keep task files short; list only strictly necessary
   inputs; point to specific sections of overlays, not whole folders.
 - **Short output (4k):** one file or one function per task; no large reports.
 - **Verify harder:** always run build/tests yourself after a local-model task.
-- **Fallback:** if a task fails verification twice, re-run it on `claude` and note
-  it in `state.md`.
-- **No security-critical work:** do not assign security review, auth, crypto or
-  data-migration tasks to the local model.
+- **Never for reviews or security-critical work** – those always run on Claude.
+  For other tasks the user chooses the runtime before each new worker (see
+  `roles/orchestrator.md`, "Choosing the model / runtime").
+- **Failed verification:** first failure → one fix attempt on the same local worker;
+  second failure → ask the user whether to switch to Claude. Never switch silently.
 
 ## 4. Optional: system prompt files
 Pi can append to its default system prompt via `.pi/APPEND_SYSTEM.md` (project)

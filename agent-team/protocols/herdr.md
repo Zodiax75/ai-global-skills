@@ -44,7 +44,9 @@ skill). If anything below disagrees with it, the manual wins.
 ## 3. Starting a worker
 
 1. Write `.team/tasks/T-xxx.md` (see `protocols/handoff.md`).
-2. Build the launch from `team.yaml → runtimes.<runtime>.command` and the bootstrap
+2. **Pick the runtime** per `roles/orchestrator.md`, "Choosing the model / runtime":
+   reviews and security-critical tasks always Claude; otherwise ask the user and wait.
+   Build the launch from `team.yaml → runtimes.<chosen>.command` and the bootstrap
    prompt below, then run **one** command:
    ```
    hc run --bg --name <role>-T-xxx --cwd <project-root> <runtime command> "<bootstrap>"
@@ -106,27 +108,14 @@ hc read tests --lines 60
 hc rm tests
 ```
 
-## 8. Read-only workers
-
-Read-only runtimes (`readonly: true`) cannot write files **and have no shell**, so
-they cannot run `hc send`. They print the report between `TEAM-REPORT-BEGIN T-xxx`
-and `TEAM-REPORT-END T-xxx` and stop. For them:
-- wait with `hc wait <t>` (returns when it stops working), not for a report;
-- then `hc read --lines 400 <t>` (history reads of a `working` terminal return only
-  the visible screen, so read after it is idle) and save the report per
-  `protocols/handoff.md`.
-In their bootstrap prompt, replace the last sentence with: *"You cannot write files
-or run commands: print your full result between the lines TEAM-REPORT-BEGIN T-xxx and
-TEAM-REPORT-END T-xxx, then stop."*
-
-## 9. Other machines
+## 8. Other machines
 
 `hc` can run work on another machine (`hc machine ls`, `hc run --on <machine> ...`).
 Tasks that need a specific OS (iOS build / XCUITest → macOS) are marked
 `Constraints: requires macOS`. Use `--on <mac-machine>` only if the user has set the
 machine up in `hc machine ls`; otherwise ask the user to run that task on the Mac.
 
-## 10. Safety
+## 9. Safety
 
 - Touch only terminals you started; `hc ls` shows the user's other work too.
 - Do not send secrets into terminals.
