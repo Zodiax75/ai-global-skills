@@ -48,11 +48,11 @@ a přes soubory v projektu (`.team/`).
 4. Napiš: *„Spusť tým agentů.“* – načte se skill `agent-team` a Claude se stane orchestrátorem.
 5. Když v projektu chybí `team.yaml`, orchestrátor ho zkopíruje ze `templates/`
    a provede tě vyplněním. Pak založí `.team/` a začne fází požadavků.
-6. **Volba modelu:** reviewery a bezpečnostní úkoly běží **vždy na Claude**. U ostatních
-   se tě orchestrátor před spuštěním agenta zeptá: **Claude** (cloud), nebo **lokálně**
-   (Pi + Inkling)? Nic se nenastavuje předem; „do konce fáze lokálně“ platí jen pro
+6. **Volba modelu:** reviewery a bezpečnostní úkoly běží **vždy na Claude Opus**. U ostatních
+   se tě orchestrátor před spuštěním agenta zeptá: **Opus / Sonnet / Lokálně**
+   (Pi + Inkling). Nic se nenastavuje předem; „do konce fáze Sonnet“ platí jen pro
    aktuální fázi. Neprojde-li lokální výsledek kontrolou, dostane lokální model jeden
-   opravný pokus; při druhém neúspěchu se orchestrátor zeptá na přepnutí na Claude.
+   opravný pokus; při druhém neúspěchu se orchestrátor zeptá na přepnutí na Opus/Sonnet.
 
 ## Jazyk
 

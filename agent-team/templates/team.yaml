@@ -34,8 +34,10 @@ limits:
 # Orchestrátor z toho složí (viz protocols/herdr.md):
 #   hc run --bg --name <role>-T-xxx --cwd <projekt> <command> "<bootstrap>"
 runtimes:
-  claude:
-    command: 'claude'
+  claude-opus:
+    command: 'claude --model opus'      # nejsilnější – review, security, složité rozhodování
+  claude-sonnet:
+    command: 'claude --model sonnet'    # běžná práce s kódem, levnější
   pi-local:
     # Lokální model přes Pi. Adresu serveru a klíč drží Pi v ~/.pi/agent/models.json
     # (provider "mac-llama" → http://ZodiaxMac.local:8080), ne tento soubor.
@@ -44,11 +46,12 @@ runtimes:
     max_output_tokens: 4096
 
 # Volba modelu – NEnastavuje se tady předem.
-# VŽDY Claude (bez ptaní): všechny reviewery a bezpečnostní úkoly
+# VŽDY Claude Opus (bez ptaní): všechny reviewery a bezpečnostní úkoly
 #   (přihlášení/oprávnění, kryptografie, tajné údaje, bezpečnostní opravy, migrace dat).
-# U ostatních se orchestrátor před spuštěním agenta zeptá: Claude, nebo lokálně (Pi + Inkling)?
+# U ostatních se orchestrátor před spuštěním agenta zeptá:
+#   Opus / Sonnet / Lokálně (Pi + Inkling)?
 # Když lokální výsledek neprojde kontrolou: 1 opravný pokus na stejném modelu,
-# při druhém neúspěchu se zeptá na přepnutí na Claude.
+# při druhém neúspěchu se zeptá na přepnutí na Opus nebo Sonnet.
 # Volba se zapíše do .team/state.md (sloupec Runtime).
 runtime_choice: ask        # ask = ptát se pokaždé
 

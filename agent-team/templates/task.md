@@ -1,7 +1,7 @@
 # T-xxx: <short title>
 
 - **Role:** <role>
-- **Runtime:** claude | pi-local  (reviews and security tasks always claude; otherwise chosen by the user)
+- **Runtime:** claude-opus | claude-sonnet | pi-local  (reviews and security tasks always claude-opus; otherwise chosen by the user)
 - **Overlays:** <stack files, e.g. stacks/dotnet-maui/developer.md>
 - **Supersedes:** <T-yyy or –>
 - **Findings to address:** <IDs from review reports or –>

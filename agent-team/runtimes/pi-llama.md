@@ -40,7 +40,7 @@ steerable). Always the full `provider/id` model form.
   For other tasks the user chooses the runtime before each new worker (see
   `roles/orchestrator.md`, "Choosing the model / runtime").
 - **Failed verification:** first failure → one fix attempt on the same local worker;
-  second failure → ask the user whether to switch to Claude. Never switch silently.
+  second failure → ask the user whether to switch to Claude Opus or Sonnet. Never switch silently.
 
 ## 4. Optional: system prompt files
 Pi can append to its default system prompt via `.pi/APPEND_SYSTEM.md` (project)

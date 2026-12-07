@@ -71,9 +71,13 @@ worker read them.
 
 ## Choosing the model / runtime
 
-### Always Claude – do not ask
-These tasks always run on `runtimes.claude`; just say in one line that you start them
-on Claude:
+Runtimes in `team.yaml → runtimes`: `claude-opus`, `claude-sonnet`
+(Claude Code started with `--model opus|sonnet`) and `pi-local`
+(Pi + local Inkling).
+
+### Always Claude Opus – do not ask
+These tasks always run on `runtimes.claude-opus`; just say in one line that you
+start them on Opus:
 - **every review**: requirements-reviewer, code-reviewer, security-reviewer, and
   ux-designer in review mode;
 - **security-critical work** in any role: authentication/authorisation, crypto,
@@ -83,20 +87,21 @@ on Claude:
 Before starting **each other new worker**, ask which model runs it and wait:
 
 > **Spouštím `<role>` pro T-xxx: <task title in one line>.**
-> Poběží na **Claude** (cloud), nebo **lokálně** (Pi + Inkling)?
+> Model: **Opus** / **Sonnet** / **Lokálně (Pi + Inkling)**?
 
-- Use your question tool if you have one (two options: Claude / Lokálně); otherwise
-  ask in plain text. Never start the worker before the answer.
+- Use your question tool if you have one (these three options); otherwise ask in plain
+  text. Never start the worker before the answer.
 - Do not recommend a model by role and do not keep a per-role default. You may add
-  **one factual line about the task** when it matters for the local model, e.g.
+  **one factual line about the task** when it matters, e.g.
   "Úkol potřebuje číst ~3 velké soubory – pro okno 32k lokálního modelu je to hodně."
-- **Claude** → `runtimes.claude`; **Lokálně** → `runtimes.pi-local`.
+- Answer → runtime: Opus → `claude-opus`, Sonnet → `claude-sonnet`,
+  Lokálně → `pi-local`.
 - Record the choice in `state.md` (Runtime column) and in the task file (`Runtime:`).
 - **No question** when the same live worker continues (fix round sent with `hc send`
-  to an existing worker) – it keeps its runtime.
-- If the user says "for the rest of this phase use X" (e.g. *„do konce fáze lokálně“*),
+  to an existing worker) – it keeps its model.
+- If the user says "for the rest of this phase use X" (e.g. *„do konce fáze Sonnet“*),
   apply it until the phase ends, then ask again. It never overrides the
-  "Always Claude" list.
+  "Always Claude Opus" list.
 - **Local-model tasks must be small** (see `runtimes/pi-llama.md`): short task file,
   only necessary inputs, one file/function. If you cannot make the task small enough,
   say so in the question.
@@ -106,10 +111,10 @@ Before starting **each other new worker**, ask which model runs it and wait:
    still-running local worker the concrete problems via `hc send` (what failed, which
    acceptance criteria, which files) and ask it to fix them. Note it in `state.md`.
 2. **Second failure → ask the user:**
-   > *T-xxx ani na druhý pokus lokálně neprošel (<one-line reason>). Přepnout na Claude?*
-   - **Yes** → stop the local worker, start a new worker on Claude with the same task
-     (plus the findings).
-   - **No** → follow the user's instruction (e.g. a narrower task, or stop).
+   > *T-xxx ani na druhý pokus lokálně neprošel (<one-line reason>). Přepnout na Opus, nebo Sonnet?*
+   - **Opus / Sonnet** → stop the local worker, start a new worker on the chosen
+     Claude model with the same task (plus the findings).
+   - **No switch** → follow the user's instruction (e.g. a narrower task, or stop).
 Never switch models silently.
 
 ## When not to delegate

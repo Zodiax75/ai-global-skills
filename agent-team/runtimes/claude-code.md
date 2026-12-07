@@ -21,8 +21,12 @@ Each worker is a **separate interactive Claude Code process** in its own `hc`
 terminal, started by the orchestrator (see `protocols/herdr.md`):
 
 ```
-hc run --bg --name dev-T-007 --cwd <project> claude "<bootstrap>"
+hc run --bg --name dev-T-007 --cwd <project> claude --model sonnet "<bootstrap>"
 ```
+
+The model comes from the chosen runtime (`claude --model opus|sonnet`); the
+`--model` flag applies only to that one session, so each worker can use a different
+model. Reviews and security-critical tasks always use `opus`.
 
 Why separate processes and not built-in subagents: every worker gets its own full
 context window, the user can watch and take over each terminal (`hc attach`), and
@@ -32,7 +36,7 @@ Permission handling:
 - Default: the worker asks for permission on edits/commands; hc shows it as
   *blocked*; the orchestrator reads the screen and decides or asks the user.
 - For trusted, well-scoped dev tasks you may add an auto-accept-edits permission
-  mode to `team.yaml → runtimes.claude.command` (check `claude --help` for the
+  mode to the `claude-*` commands in `team.yaml → runtimes` (check `claude --help` for the
   current flag name). Never use a mode that bypasses all permissions.
 - First start in a new folder may show a trust dialog – the orchestrator checks
   `first_message.sent` and resolves it (see `protocols/herdr.md`).

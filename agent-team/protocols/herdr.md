@@ -45,7 +45,8 @@ skill). If anything below disagrees with it, the manual wins.
 
 1. Write `.team/tasks/T-xxx.md` (see `protocols/handoff.md`).
 2. **Pick the runtime** per `roles/orchestrator.md`, "Choosing the model / runtime":
-   reviews and security-critical tasks always Claude; otherwise ask the user and wait.
+   reviews and security-critical tasks always Claude Opus; otherwise ask the user
+   (Opus / Sonnet / local) and wait.
    Build the launch from `team.yaml → runtimes.<chosen>.command` and the bootstrap
    prompt below, then run **one** command:
    ```
