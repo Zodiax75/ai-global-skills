@@ -5,7 +5,8 @@ project:
   name: MyProject
   description: "Krátký popis projektu"
 
-user_language: cs          # jazyk komunikace orchestrátora se mnou
+user_language: auto        # auto = orchestrátor odpovídá jazykem, kterým mu zrovna píšu (čeština / angličtina)
+                           # nebo pevně: cs | en
 mentor_mode: true          # orchestrátor po každé fázi vysvětlí co/proč/výstup a čeká
 
 # Stack overlays – soubory ze stacks/ se přidají k rolím

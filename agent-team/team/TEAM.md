@@ -72,4 +72,10 @@ best current state and the open findings.
 ## 6. Language
 
 - Role files, task files, result files, code, comments, commit messages: **English**.
-- Communication with the user: `team.yaml → user_language` (default `cs`).
+- Workers never talk to the user and always work in English. The orchestrator
+  **translates** anything the user wrote in Czech (goals, feedback, review comments)
+  into English before it goes into a task file or `hc send` – never pass Czech text
+  to a worker verbatim (local models read Czech but write it poorly).
+- Communication with the user: `team.yaml → user_language`.
+  `auto` (default): reply in the language of the user's latest message (Czech or
+  English); switch whenever the user switches. `cs` / `en`: always that language.

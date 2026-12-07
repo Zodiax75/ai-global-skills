@@ -56,5 +56,5 @@ flowchart TD
 ## Mentor mode
 
 When `team.yaml → mentor_mode: true`, after every phase the orchestrator explains to
-the user, in `user_language`: **what** was done, **why**, **what came out**
+the user, in the user's language (`user_language`, default `auto`): **what** was done, **why**, **what came out**
 (with file paths), and **what comes next** – then waits for questions or "continue".

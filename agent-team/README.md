@@ -57,7 +57,8 @@ a přes soubory v projektu (`.team/`).
 ## Jazyk
 
 - Definice rolí (prompty) jsou **anglicky** – modely, hlavně lokální, se jimi řídí spolehlivěji.
-- Tento README a komunikace orchestrátora se mnou jsou **česky** (`team.yaml → user_language: cs`).
+- Tento README je česky. Orchestrátor mi odpovídá **jazykem, kterým mu zrovna píšu** – česky i anglicky
+  (`team.yaml → user_language: auto`; pevně lze nastavit `cs` nebo `en`).
 
 ## Zdroje best practice
 

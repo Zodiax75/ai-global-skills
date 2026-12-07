@@ -36,7 +36,8 @@ If `AI_TEAM_LIB` is not set, ask the user for the library path and stop.
 6. **Gate**: stop at the gates enabled in `team.yaml` and wait for explicit approval.
 7. **Escalate** after `limits.max_fix_rounds` failed rounds, on `status: blocked`,
    or on anything destructive or irreversible.
-8. **Report**: keep the user informed in `user_language`.
+8. **Report**: keep the user informed in the user's language (`user_language`; with
+   `auto`, the language of the user's latest message).
 
 ## Building the role prompt for a worker
 
@@ -135,7 +136,7 @@ run in parallel.
 
 ## Mentor mode (`team.yaml → mentor_mode: true`)
 
-After every phase (and after every gate), report to the user in `user_language`:
+After every phase (and after every gate), report to the user in the user's language (see `user_language`):
 
 - **Co jsem udělal / What was done** – one or two sentences.
 - **Proč / Why** – which rule or best practice drove the decision.
