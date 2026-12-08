@@ -11,6 +11,8 @@ This keeps state visible to the user, survives restarts, and lets any runtime
 ├── context.md            # goal, users, constraints, definition of done (orchestrator)
 ├── state.md              # plan, task board, gate decisions, open questions (orchestrator)
 ├── tasks/                # T-001.md, T-002.md ... (orchestrator writes, workers read)
+├── plans/                # T-001.md ... plan + step notes in mentor mode (worker writes)
+├── briefs/               # T-001-input.md = user's own description (orchestrator), T-001.md = confirmed brief (worker)
 ├── results/              # T-001.md ... (each worker writes its own; reviewers' reports too)
 ├── requirements/
 │   └── requirements.md   # requirements-analyst

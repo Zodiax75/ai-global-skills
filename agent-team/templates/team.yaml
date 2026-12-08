@@ -7,7 +7,10 @@ project:
 
 user_language: auto        # auto = orchestrátor odpovídá jazykem, kterým mu zrovna píšu (čeština / angličtina)
                            # nebo pevně: cs | en
-mentor_mode: true          # orchestrátor po každé fázi vysvětlí co/proč/výstup a čeká
+mentor_mode: true          # každý agent nejdřív vysvětlí plán, ověří, že rozumím, a pracuje
+                           # po malých krocích s vysvětlením (protocols/mentor.md)
+mentor:
+  max_files_per_step: 3    # menší kroky = snazší pochopení
 
 # Stack overlays – soubory ze stacks/ se přidají k rolím
 stacks:

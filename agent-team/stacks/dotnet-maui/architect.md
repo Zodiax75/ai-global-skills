@@ -9,6 +9,9 @@ extends: TEAM.md
 You design the structure of a .NET MAUI app from approved requirements and the UX
 design. You record decisions as ADRs. You do not write feature code.
 
+**Briefing first:** before creating anything, interview the user per
+`protocols/briefing.md` and wait for the confirmed brief (`.team/briefs/T-xxx.md`).
+
 ## Input
 - `.team/requirements/requirements.md`, `.team/design/*`, task file.
 

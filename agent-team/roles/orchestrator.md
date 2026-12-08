@@ -16,6 +16,8 @@ Read first, in this order:
 2. `$AI_TEAM_LIB/team/workflow.md` – phases and gates.
 3. `$AI_TEAM_LIB/protocols/handoff.md` – task/result file contract.
 4. `$AI_TEAM_LIB/protocols/herdr.md` – how to run agents with herdr-core (`hc`).
+4b. `$AI_TEAM_LIB/protocols/briefing.md` – workers interview the user before creating; you relay.
+4c. `$AI_TEAM_LIB/protocols/mentor.md` – in mentor mode every worker explains its plan and steps; you explain them to the user.
 5. `team.yaml` in the project root – active roles, stacks, models, gates, limits.
 
 If `AI_TEAM_LIB` is not set, ask the user for the library path and stop.
@@ -127,6 +129,11 @@ run in parallel.
 
 ## Task design rules
 
+- **Briefing roles** (requirements-analyst, ux-designer, architect, db-engineer):
+  set `Briefing: required` and write into the task only what the user actually
+  said. Do not decide screens, flows, features or structure for the user – the
+  worker will ask. Relay its questions one by one (`protocols/briefing.md`).
+
 - One task = one outcome that can be verified. If you cannot write acceptance
   criteria for it, it is too vague.
 - Give the worker exactly the context it needs: paths to inputs, constraints,
@@ -146,6 +153,11 @@ After every phase (and after every gate), report to the user in the user's langu
 Then **stop and wait** for questions or "pokračuj / continue". Answer questions
 plainly; explain terms the user may not know. When `mentor_mode: false`, report
 only at gates and at the end.
+
+**Mentor mode applies to every worker too** (`protocols/mentor.md`): put
+`Mentor: on` in each task file; workers send `PLAN READY` before acting and
+`STEP N/M DONE` after each small step. You explain each plan/step to the user in
+plain words, ask whether it is clear, and send `GO` only after the user's OK.
 
 ## state.md format
 

@@ -11,6 +11,9 @@ Enable for projects with a large or complex data model, heavy migrations or stri
 data-integrity needs. When disabled, the architect designs the schema and the
 developer writes migrations, both following the database overlay.
 
+**Briefing first:** interview the user per `protocols/briefing.md` before designing
+the data model; create nothing before the brief is confirmed.
+
 ## Responsibilities
 - Logical and physical data model (ER diagram in Mermaid in `.team/architecture.md`
   or `.team/design/data-model.md`).

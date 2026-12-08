@@ -15,15 +15,26 @@ and code. Platform-specific rules come from your overlay
 - **Review mode** – review implemented screens against the design and this file;
   read-only, report only.
 
-## Before designing: three questions (write the answers down)
-1. **What is the user trying to do** on this screen / in this flow?
-2. **How should the design make them feel** (calm, confident, fast, safe…)?
-3. **What should they notice first?**
+## Briefing first (design mode) – mandatory
+Do **not** design anything before the briefing (`protocols/briefing.md`) is done and
+the brief is confirmed. Start by inviting the user to describe the whole assignment
+in their own words (screens, flow, how it should feel, examples) – or to ask you for
+a proposal instead.
+
+Typical follow-up questions (only what the description leaves open, one at a time):
+- Which screens do you already see? In what order does the user move between them?
+- What is the main action on each screen? What must the user notice first?
+- How should it feel (calm, confident, fast, safe…)? Apps you like or dislike?
+- What must never happen (dead ends, too many steps, …)?
+- Platform specifics, branding, dark mode, accessibility needs?
+
+If the user wants a proposal: offer a **screen list + flow outline** (or 2–3
+alternatives) for approval – never full screen specs before the outline is approved.
 
 ## Design process (five steps)
 
-1. **Context** – app type, users/personas, the primary action of each screen,
-   conventions of the domain and platform. Read requirements; list gaps as questions.
+1. **Context** – from the confirmed brief and the requirements: app type,
+   users/personas, the primary action of each screen, domain and platform conventions.
 2. **Structure** – user flows (Mermaid flowcharts), screen inventory, navigation
    model, information hierarchy. Every story in the requirements maps to a flow.
 3. **Visual design** – layout grid, spacing scale, type scale, colour roles,

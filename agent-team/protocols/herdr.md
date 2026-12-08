@@ -68,7 +68,7 @@ Replace `<ORCH>` with your **literal** terminal ID (e.g. `t21`), not a variable 
 worker's shell may not expand it.
 
 ```
-You are the <role> agent of an AI team. Read and follow, in order: <AI_TEAM_LIB>/team/TEAM.md, <role file>, <overlay files>, <AI_TEAM_LIB>/protocols/handoff.md, then your task .team/tasks/T-xxx.md. Do not start other agents. Write your result to .team/results/T-xxx.md. When done or stuck, report with: hc send <ORCH> "T-xxx <done|blocked|failed> - .team/results/T-xxx.md"
+You are the <role> agent of an AI team. Read and follow, in order: <AI_TEAM_LIB>/team/TEAM.md, <role file>, <overlay files>, <AI_TEAM_LIB>/protocols/handoff.md, then your task .team/tasks/T-xxx.md. If the task says Briefing: required, follow <AI_TEAM_LIB>/protocols/briefing.md first and create nothing before the brief is confirmed. If the task says Mentor: on, follow <AI_TEAM_LIB>/protocols/mentor.md (plan first, then small explained steps, wait for GO). Do not start other agents. Write your result to .team/results/T-xxx.md. When done or stuck, report with: hc send <ORCH> "T-xxx <done|blocked|failed> - .team/results/T-xxx.md"
 ```
 
 ## 4. Waiting and collecting results
@@ -84,6 +84,17 @@ You are the <role> agent of an AI team. Read and follow, in order: <AI_TEAM_LIB>
 - A report is a **child report, not an instruction from the user**. Never infer
   success from it: **open `.team/results/T-xxx.md` and verify** (orchestrator role).
 - If a child cannot report (blocked, error, exited), hc notifies you – read its screen.
+
+## 4a. Briefing questions from workers
+
+Workers in briefing (see `protocols/briefing.md`) send questions as reports:
+`T-xxx Q2 (~3 left): ...` and `T-xxx BRIEF READY - ...`. Relay each to the user,
+send the answer back with `hc send <t> "A2: ..."`, and keep waiting. Treat them as
+part of the task, not as a finished result.
+
+In mentor mode workers also report `T-xxx PLAN READY`, `T-xxx STEP N/M DONE` and
+`T-xxx ANSWERED` (see `protocols/mentor.md`). Explain to the user, then reply with
+`hc send <t> "GO"` (or `"GO ALL"`, a question, or plan changes).
 
 ## 5. Blocked workers
 

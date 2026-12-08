@@ -21,9 +21,12 @@ can work from without guessing.
 
 ## Method
 
-1. **Understand the goal.** Who are the users, what problem do they have, what
-   does success look like? If the context does not say, do not invent it – list it
-   under *Open questions* and set `status: blocked` if it prevents useful work.
+1. **Briefing first** (`protocols/briefing.md`). Invite the user to describe the
+   whole assignment in their own words, then ask follow-ups: who are the
+   users, what problem do they have, what does success look like, which features
+   they already have in mind, what is out of scope. Write nothing into
+   `requirements.md` before the brief is confirmed. Anything still unknown goes to
+   *Open questions* – never invent it.
 2. **Split into epics and user stories.** Format:
    `As a <user type>, I want <capability> so that <benefit>.`
 3. **Make each story INVEST**: Independent, Negotiable, Valuable, Estimable,

@@ -15,7 +15,7 @@ a přes soubory v projektu (`.team/`).
 | `team/` | Pravidla týmu (`TEAM.md`) a průběh práce (`workflow.md`) | všechny projekty |
 | `SKILL.md` | Vstupní bod skillu – co má orchestrátor načíst a jak začít | orchestrátor |
 | `roles/` | Společné role: orchestrátor, analytik a reviewer požadavků, základy code review, security a UX | všechny projekty |
-| `protocols/` | Jak se spouští agenti přes herdr-core `hc` (`herdr.md`) a jak se předává práce (`handoff.md`) | všechny projekty |
+| `protocols/` | Jak se spouští agenti přes herdr-core `hc` (`herdr.md`), jak se předává práce (`handoff.md`) jak se agent doptává před tvorbou (`briefing.md`) a jak vysvětluje v mentor režimu (`mentor.md`) | všechny projekty |
 | `templates/` | Šablony: `team.yaml`, zadání úkolu, výsledek, user story | kopíruje se do projektu |
 | `stacks/` | Role podle technologie (architekt, vývojář, tester, nasazení, checklisty) | podle `team.yaml` projektu |
 | `runtimes/` | Jak role spouštět v Claude Code a v Pi (lokální llama.cpp) | podle `team.yaml` projektu |
@@ -48,7 +48,14 @@ a přes soubory v projektu (`.team/`).
 4. Napiš: *„Spusť tým agentů.“* – načte se skill `agent-team` a Claude se stane orchestrátorem.
 5. Když v projektu chybí `team.yaml`, orchestrátor ho zkopíruje ze `templates/`
    a provede tě vyplněním. Pak založí `.team/` a začne fází požadavků.
-6. **Volba modelu:** reviewery a bezpečnostní úkoly běží **vždy na Claude Opus**. U ostatních
+6. **Briefing:** analytik, UX designér, architekt (a db-engineer) tě před tvorbou nejdřív
+   vyzvou, abys celé zadání popsal vlastními slovy, a pak se postupně doptají na to, co chybí – přes orchestrátora, po jedné otázce – a začnou tvořit až po
+   tvém potvrzení shrnutého zadání. Briefing jde u jednoho úkolu přeskočit („bez briefingu“).
+7. **Mentor režim** (`mentor_mode: true`): **každý** agent – i vývojář, tester, reviewer –
+   ti nejdřív přes orchestrátora vysvětlí plán (co, proč, v jakých krocích, nové pojmy),
+   ověří, že rozumíš, a pak pracuje po malých krocích (max. 3 soubory) s vysvětlením
+   po každém kroku. „Pokračuj bez zastavování“ zbytek dokončí bez pauz.
+8. **Volba modelu:** reviewery a bezpečnostní úkoly běží **vždy na Claude Opus**. U ostatních
    se tě orchestrátor před spuštěním agenta zeptá: **Opus / Sonnet / Lokálně**
    (Pi + Inkling). Nic se nenastavuje předem; „do konce fáze Sonnet“ platí jen pro
    aktuální fázi. Neprojde-li lokální výsledek kontrolou, dostane lokální model jeden

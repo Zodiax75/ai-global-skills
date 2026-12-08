@@ -46,6 +46,13 @@ flowchart TD
 | G3 | Gate | user | all reports | decision in `state.md` | user approves |
 | 11 | Release | deployer | approved build | release notes, artifacts | deployed / packaged |
 
+## Briefing
+
+Phases 1 (requirements), 3 (UX design) and 4 (architecture) – and schema design by
+the db-engineer – always start with a **briefing**: the worker interviews the user
+through the orchestrator, one question at a time, and creates nothing until the
+user confirms the brief (`protocols/briefing.md`).
+
 ## Parallelism
 
 - Independent tasks (e.g. two features with no shared files) may run in parallel
@@ -58,3 +65,7 @@ flowchart TD
 When `team.yaml → mentor_mode: true`, after every phase the orchestrator explains to
 the user, in the user's language (`user_language`, default `auto`): **what** was done, **why**, **what came out**
 (with file paths), and **what comes next** – then waits for questions or "continue".
+
+Inside each phase, **every worker** also follows `protocols/mentor.md`: it explains
+its plan before acting (the user confirms they understand), then works in small
+steps (max. `mentor.max_files_per_step` files), each explained and confirmed.

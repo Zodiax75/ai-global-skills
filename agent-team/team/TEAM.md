@@ -53,6 +53,13 @@ is set per project in `team.yaml`.
    result and do not do it.
 8. **Keep it small.** Prefer the simplest solution that meets the acceptance
    criteria. No speculative features, no over-engineering.
+9. **Ask before you create.** Creative roles (requirements-analyst, ux-designer,
+   architect, db-engineer) and any task marked `Briefing: required` first let the
+   user describe the whole assignment, then interview them via the orchestrator (`protocols/briefing.md`) and create nothing until
+   the brief is confirmed. Never fill gaps in the user's intent with your own ideas.
+10. **Mentor mode = explain first, then do in small steps.** When the task says
+   `Mentor: on`, every role follows `protocols/mentor.md`: plan explained and
+   confirmed before acting, then small steps, each explained and confirmed.
 
 ## 4. Gates (user approval)
 
